@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& C:\\\\venvs\\\\dsfab\\\\Scripts\\\\ruff check \"c:\\\\Users\\\\SeanP\\\\OneDrive - mapleclose.ca\\\\Sean\\\\AI\\\\DSFab\\\\src\" \"c:\\\\Users\\\\SeanP\\\\OneDrive - mapleclose.ca\\\\Sean\\\\AI\\\\DSFab\\\\tests\" 2>&1)",
+      "PowerShell(& C:\\\\venvs\\\\dsfab\\\\Scripts\\\\ruff format --check \"c:\\\\Users\\\\SeanP\\\\OneDrive - mapleclose.ca\\\\Sean\\\\AI\\\\DSFab\\\\src\" \"c:\\\\Users\\\\SeanP\\\\OneDrive - mapleclose.ca\\\\Sean\\\\AI\\\\DSFab\\\\tests\" 2>&1)"
+    ]
+  }
+}

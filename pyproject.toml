@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dsfab"
+dynamic = ["version"]
+description = "Datasculptures Fabrication: shared mesh export, fit-to-cube, printability, and provenance for data-sculpture tools."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Sean Patrick Morris" }]
+keywords = ["3d-printing", "mesh", "fabrication", "trimesh", "stl", "3mf", "provenance"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Visualization",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+  "trimesh>=4.0",
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.4",
+  "mypy>=1.10",
+  "build>=1.0",
+  "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Datasculptures/dsfab"
+Repository = "https://github.com/Datasculptures/dsfab"
+
+# ---------------------------------------------------------------------------
+# Hatchling: version source + build targets
+# ---------------------------------------------------------------------------
+
+[tool.hatch.version]
+path = "src/dsfab/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dsfab"]
+
+# Explicit guarantee: config.toml is bundled regardless of hatchling heuristics.
+[tool.hatch.build.targets.wheel.force-include]
+"src/dsfab/config.toml" = "dsfab/config.toml"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/dsfab",
+  "tests",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dsfab"]
+
+# ---------------------------------------------------------------------------
+# Mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+module = ["trimesh", "trimesh.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# Pytest + coverage
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["dsfab"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

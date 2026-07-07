@@ -1,0 +1,17 @@
+[defaults]
+# fit_to_cube: cube edge length in mm (portfolio default = 1 m)
+target_mm = 1000.0
+
+# validate_printability: minimum feature size in mm
+# Measured as the minimum edge length across all mesh edges.
+# A configurable knob; 1.0 mm is a reasonable FDM floor.
+min_feature_mm = 1.0
+
+# Portfolio default colormap — carried through segment_by_scalar and render_legend_png
+colormap = "cividis"
+colormap_norm = "linear"
+colormap_domain = [0.0, 1.0]
+
+# Security: hard limit on resolved input data (bytes). 500 MB.
+# Decompression-bomb guard; embedding stores / model assets are exempt.
+size_limit_bytes = 524288000
