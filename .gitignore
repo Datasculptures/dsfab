@@ -11,3 +11,6 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# working docs, not shipped
+*.docx
